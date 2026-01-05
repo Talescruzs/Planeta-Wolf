@@ -1,0 +1,715 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Armas</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="382a8741-3a8b-41d5-be41-e32f99f9be20" class="page sans"><header><div class="page-header-icon undefined"><span class="icon">⚔️</span></div><h1 class="page-title" dir="auto">Armas</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><p id="12a1ad22-52ab-4502-9414-e87cf98096d4" class="">Um guia completo sobre armas disponíveis em Wolf 1061c, desde ferramentas de sobrevivência até armamento militar avançado.</p></div><div style="display:contents" dir="auto"><hr id="ae010b45-ed4e-4dac-a981-4f10dc9aec67"/></div><div style="display:contents" dir="auto"><h2 id="f44493b4-21d3-405d-b267-f96415c76495" class="">Sobre as Armas</h2></div><div style="display:contents" dir="auto"><p id="9ddb9474-134e-4eaa-a030-d50a918d4366" class="">Em Wolf 1061c, armas são ferramentas essenciais tanto para combate quanto para sobrevivência. Muitas foram adaptadas para funcionar nas condições extremas do planeta, e algumas utilizam “magia” como fonte de poder.</p></div><div style="display:contents" dir="auto"><blockquote id="b419779b-22f0-45ba-8ee7-9d21ae8d93a7" class="">💡 <strong>Importante:</strong> Armas podem falhar ou quebrar em condições extremas. Sempre tenha um backup e mantenha seu equipamento em boas condições.</blockquote></div><div style="display:contents" dir="auto"><hr id="8664b2f4-fdcb-433f-b85c-ff43cebce4a7"/></div><div style="display:contents" dir="auto"><h2 id="bd63d8b8-ed56-42da-a8de-9023a428adcd" class="">Categorias de Armas</h2></div><div style="display:contents" dir="auto"><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0">⚔️ Armas Corpo a Corpo Simples</summary><div class="indented"><div style="display:contents" dir="auto"><p id="a661f48e-6b1c-45de-8226-eac9e2fc0759" class="">Armas básicas que qualquer um pode usar efetivamente.</p></div><div style="display:contents" dir="auto"><p id="2de58a80-774b-8029-a9b9-d3b732ce931b" class="">armas adjacentes = 1 tile de distância de ataque</p></div><div style="display:contents" dir="auto"><h3 id="72e3a54b-41ac-4e7c-a520-9f2e5acf677a" class="">Bastão</h3></div><div style="display:contents" dir="auto"><ul id="14afe9f0-a7f3-468a-bb29-b1d1cde522ac" class="bulleted-list"><li style="list-style-type:disc"><strong>Dano:</strong> +1</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-80b4-8e61-f40a14448bc5" class="bulleted-list"><li style="list-style-type:disc">Alcance: adjacente</li></ul></div><div style="display:contents" dir="auto"><ul id="555222ce-2817-45ce-aa89-495e69e26509" class="bulleted-list"><li style="list-style-type:disc"><strong>Tamanho: médio</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="4b656be8-7257-44a2-b278-159e60d083f1" class="bulleted-list"><li style="list-style-type:disc"><strong>Custo:</strong> 5 moedas</li></ul></div><div style="display:contents" dir="auto"><ul id="11b99023-b553-4037-ae4a-4ba59a9a702a" class="bulleted-list"><li style="list-style-type:disc"><strong>Descrição:</strong> Bastão simples de madeira dura; arma de duas mãos</li></ul></div><div style="display:contents" dir="auto"><h3 id="d2314e9f-5ad7-4e54-969b-7914f927c7fe" class="">Faca de Sobrevivência</h3></div><div style="display:contents" dir="auto"><ul id="e72eb4b8-d9bc-4076-8b1b-7e97a3f58754" class="bulleted-list"><li style="list-style-type:disc"><strong>Dano:</strong> +1</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-80c6-9636-e1dd03b2c369" class="bulleted-list"><li style="list-style-type:disc">Alcance: adjacente</li></ul></div><div style="display:contents" dir="auto"><ul id="e38d5cb9-8ae5-4e03-9dc5-31162f0b7b1c" class="bulleted-list"><li style="list-style-type:disc"><strong>Tamanho: </strong>pequeno</li></ul></div><div style="display:contents" dir="auto"><ul id="87c7f71e-ad90-41e6-b7fa-2bd8f3e08246" class="bulleted-list"><li style="list-style-type:disc"><strong>Custo:</strong> 10 moedas</li></ul></div><div style="display:contents" dir="auto"><ul id="2f0d2300-0c2f-436b-bb58-a9172b76d000" class="bulleted-list"><li style="list-style-type:disc"><strong>Descrição:</strong> Ferramenta versátil, essencial para sobrevivência; arma de uma mão, cortante</li></ul></div><div style="display:contents" dir="auto"><h3 id="d6bea841-11c6-40d2-812d-6f76c0c57efe" class="">Martelo</h3></div><div style="display:contents" dir="auto"><ul id="4e35d289-0937-4044-8a4a-14ba71e40112" class="bulleted-list"><li style="list-style-type:disc"><strong>Dano:</strong> +1</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-8026-83e0-ef85d57dafb0" class="bulleted-list"><li style="list-style-type:disc">Alcance: adjacente</li></ul></div><div style="display:contents" dir="auto"><ul id="4db4d26b-f61e-46ce-94b0-06b0ae7ac545" class="bulleted-list"><li style="list-style-type:disc"><strong>Tamanho: </strong>pequeno</li></ul></div><div style="display:contents" dir="auto"><ul id="514381b4-d2ce-4151-9185-86f2f1080ed4" class="bulleted-list"><li style="list-style-type:disc"><strong>Custo:</strong> 10 moedas</li></ul></div><div style="display:contents" dir="auto"><ul id="9ae4827e-4a97-4b4c-8d87-7fefc6a01987" class="bulleted-list"><li style="list-style-type:disc"><strong>Descrição:</strong> Ferramenta de trabalho e arma improvisada; arma de uma mão</li></ul></div><div style="display:contents" dir="auto"><h3 id="39fe7bc2-9da4-47c2-83e1-4a8696e73f6e" class="">Lança</h3></div><div style="display:contents" dir="auto"><ul id="93d445ca-5243-49e9-a792-cc9184056212" class="bulleted-list"><li style="list-style-type:disc"><strong>Dano:</strong> +2</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-80b0-b2e3-c198bf95ae43" class="bulleted-list"><li style="list-style-type:disc">Alcance: adjacente</li></ul></div><div style="display:contents" dir="auto"><ul id="52b35d98-aa15-4b4d-b7e2-e4835fda6f33" class="bulleted-list"><li style="list-style-type:disc"><strong>Tamanho: médio</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="d947022f-71f3-4e7e-a289-d10d5fa92615" class="bulleted-list"><li style="list-style-type:disc"><strong>Custo:</strong> 20 moedas</li></ul></div><div style="display:contents" dir="auto"><ul id="82059621-9777-4a68-a652-2c94d9da41be" class="bulleted-list"><li style="list-style-type:disc"><strong>Descrição:</strong> Arma simples mas eficaz para caça e combate; arma de duas mãos, perfurante</li></ul></div></div></details></div><div style="display:contents" dir="auto"><hr id="ee3bd6ba-e6b1-458a-ad36-fd574545045d"/></div><div style="display:contents" dir="auto"><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0">🗡️ Armas Corpo a Corpo Marciais</summary><div class="indented"><div style="display:contents" dir="auto"><p id="243fd4cb-fc1c-4379-a05f-d64211f5ebb5" class="">Armas que requerem treinamento especializado.</p></div><div style="display:contents" dir="auto"><p id="2de58a80-774b-809e-9c90-e26acdfd3e9f" class="">armas adjacentes = 1 tile de distância de ataque</p></div><div style="display:contents" dir="auto"><h3 id="d57a8565-e29d-4fb6-a637-c38e3551f9ae" class="">Espada Curta</h3></div><div style="display:contents" dir="auto"><ul id="e08e7150-dfa4-4a13-83ef-f8db8d79b27b" class="bulleted-list"><li style="list-style-type:disc"><strong>Dano:</strong> +3</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-8088-ab84-df99c40f5a52" class="bulleted-list"><li style="list-style-type:disc">Alcance: adjacente</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-8094-9ecc-c88db0edfe48" class="bulleted-list"><li style="list-style-type:disc"><strong>Tamanho: médio</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-80f2-95fc-f839538c48cb" class="bulleted-list"><li style="list-style-type:disc"><strong>Custo:</strong> 100 moedas</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-80f5-9508-caa4e9f8bb77" class="bulleted-list"><li style="list-style-type:disc"><strong>Descrição:</strong> Lâmina equilibrada para combate ágil; arma de uma mão, cortante</li></ul></div><div style="display:contents" dir="auto"><h3 id="3568f5ab-5fc5-4ce8-91d2-61276fa3cc76" class="">Espada Longa</h3></div><div style="display:contents" dir="auto"><ul id="7b41447d-7be1-432c-a180-500c483320ce" class="bulleted-list"><li style="list-style-type:disc"><strong>Dano:</strong> +4</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-8009-b2b6-ea48c3cbc31c" class="bulleted-list"><li style="list-style-type:disc">Modificador: -1 agilidade</li></ul></div><div style="display:contents" dir="auto"><ul id="98424a7b-b284-4110-9179-a355234a09df" class="bulleted-list"><li style="list-style-type:disc">Alcance: adjacente</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-80f4-aa5a-f4309a727a27" class="bulleted-list"><li style="list-style-type:disc"><strong>Tamanho: grande</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="e4654203-6c43-4a64-b634-274b0c9b87a6" class="bulleted-list"><li style="list-style-type:disc"><strong>Custo:</strong> 150 moedas</li></ul></div><div style="display:contents" dir="auto"><ul id="37f8d906-6604-43ee-b30a-4ba8cab36670" class="bulleted-list"><li style="list-style-type:disc"><strong>Descrição:</strong> Arma clássica de combatentes treinados; arma de duas mãos, cortante</li></ul></div><div style="display:contents" dir="auto"><h3 id="8e86d4cb-4500-4851-a0b7-9c6907d03fd6" class="">Machado de Combate</h3></div><div style="display:contents" dir="auto"><ul id="a7ee4721-870f-4a2e-b165-9b953c7c46b6" class="bulleted-list"><li style="list-style-type:disc"><strong>Dano:</strong> +5</li></ul></div><div style="display:contents" dir="auto"><ul id="215887ce-6acb-445f-af77-3bbaf9ae1788" class="bulleted-list"><li style="list-style-type:disc">Modificador: -4 agilidade</li></ul></div><div style="display:contents" dir="auto"><ul id="78c962d5-a676-442c-935e-7117bfb1afe8" class="bulleted-list"><li style="list-style-type:disc"><strong>Tamanho: grande</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="f62c9df7-5f39-40d7-9a47-9fbc7cf4ff77" class="bulleted-list"><li style="list-style-type:disc"><strong>Custo:</strong> 150 moedas</li></ul></div><div style="display:contents" dir="auto"><ul id="f8aac092-0f30-4688-baef-ea92e303fede" class="bulleted-list"><li style="list-style-type:disc"><strong>Descrição:</strong> Machado balanceado para combate; arma de duas mãos, cortante</li></ul></div></div></details></div><div style="display:contents" dir="auto"><hr id="3e76f9d5-552b-45cd-888e-57bfc7a014f3"/></div><div style="display:contents" dir="auto"><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0">🏹 Armas de Alcance Simples</summary><div class="indented"><div style="display:contents" dir="auto"><p id="a4d68905-2884-4e21-b149-b144ed94b575" class="">Armas à distância que não exigem treinamento avançado.</p></div><div style="display:contents" dir="auto"><h3 id="27cadcdc-f9bc-433a-94cd-537566f73557" class="">Arco Curto</h3></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-80fb-bb0f-e14543101d2c" class="bulleted-list"><li style="list-style-type:disc"><strong>Dano:</strong> +1</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-80b1-b082-ee157d3adb82" class="bulleted-list"><li style="list-style-type:disc">Alcance: longo (4 tiles com -1 na  por tile de distância para o ataque)</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-8033-9b5d-cadef47f05bf" class="bulleted-list"><li style="list-style-type:disc"><strong>Tamanho: médio</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-806c-9127-f0d687d0dbc2" class="bulleted-list"><li style="list-style-type:disc"><strong>Custo:</strong> 100 moedas</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-80ce-8492-f6a3753f89f1" class="bulleted-list"><li style="list-style-type:disc"><strong>Descrição:</strong> Arco compacto e confiável</li></ul></div><div style="display:contents" dir="auto"><h3 id="2de58a80-774b-8006-b147-c400e1dc1cc7" class="">Estilingue</h3></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-8012-9919-f060413c6a32" class="bulleted-list"><li style="list-style-type:disc"><strong>Dano:</strong> +1</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-8041-bc59-f7312c0da8f8" class="bulleted-list"><li style="list-style-type:disc">Alcance: longo (3 tiles com -2 na  por tile de distância para o ataque)</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-80af-b873-eb6313d3c174" class="bulleted-list"><li style="list-style-type:disc"><strong>Tamanho: pequeno</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-800d-b17c-e3b825ed5b70" class="bulleted-list"><li style="list-style-type:disc"><strong>Custo:</strong> 20 moedas</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-8061-9530-db575990e0f9" class="bulleted-list"><li style="list-style-type:disc"><strong>Descrição:</strong> pode ser uma arma ou um brinquedo, depende apenas da força e do alvo</li></ul></div></div></details></div><div style="display:contents" dir="auto"><hr id="567e80af-55d3-40d4-a723-0f24f5cac465"/></div><div style="display:contents" dir="auto"><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0">🎯 Armas de Alcance Marciais</summary><div class="indented"><div style="display:contents" dir="auto"><p id="5ea2a913-1631-481a-b37f-fa46ccd464c7" class="">Armas à distância que requerem treinamento especializado.</p></div><div style="display:contents" dir="auto"><h3 id="98e8fef0-f7ea-4302-9abf-f92709f0feaf" class="">Arco Longo</h3></div><div style="display:contents" dir="auto"><ul id="6067dc99-26dc-4655-9e7e-56da02e87021" class="bulleted-list"><li style="list-style-type:disc"><strong>Dano:</strong> +3</li></ul></div><div style="display:contents" dir="auto"><ul id="4c46b16e-fb15-49f5-8569-e96427bf2463" class="bulleted-list"><li style="list-style-type:disc">Alcance: longo (6 tiles com -1 na  por tile de distância para o ataque)</li></ul></div><div style="display:contents" dir="auto"><ul id="e49d22f3-0906-48c9-a26f-1e219972f101" class="bulleted-list"><li style="list-style-type:disc"><strong>Tamanho: grande</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="4a34bc09-14f4-402e-9a3a-bc013372f5b0" class="bulleted-list"><li style="list-style-type:disc"><strong>Custo:</strong> 500 moedas</li></ul></div><div style="display:contents" dir="auto"><ul id="095737be-aef7-416f-b304-4f2603d5bee6" class="bulleted-list"><li style="list-style-type:disc"><strong>Descrição:</strong> Arco poderoso para atiradores experientes</li></ul></div><div style="display:contents" dir="auto"><h3 id="f89174b0-ae25-466c-acee-98d8aab27496" class="">Besta</h3></div><div style="display:contents" dir="auto"><ul id="dd7097d9-4717-4a0c-8cef-8aab96d7a4a0" class="bulleted-list"><li style="list-style-type:disc"><strong>Dano:</strong> +3</li></ul></div><div style="display:contents" dir="auto"><ul id="53e0d836-7f36-4c70-8238-5d40a35291ef" class="bulleted-list"><li style="list-style-type:disc">Alcance: longo (4 tiles com -1 na  para cada 2 tiles de distância para o ataque)</li></ul></div><div style="display:contents" dir="auto"><ul id="81869239-5500-446a-8555-c94d6bf4f684" class="bulleted-list"><li style="list-style-type:disc"><strong>Tamanho: grande</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="763e6513-a740-45f4-8458-b4b84bf10d82" class="bulleted-list"><li style="list-style-type:disc"><strong>Custo:</strong> 500 moedas</li></ul></div><div style="display:contents" dir="auto"><ul id="65740e85-daed-4592-a0c7-d09f4ba22654" class="bulleted-list"><li style="list-style-type:disc"><strong>Descrição:</strong> Besta devastadora que perfura armaduras</li></ul></div></div></details></div><div style="display:contents" dir="auto"><hr id="a8211556-3174-4740-be55-3a1924ef8a95"/></div><div style="display:contents" dir="auto"><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0">Munição e Recargas</summary><div class="indented"><div style="display:contents" dir="auto"><h3 id="3f26c5c1-d8a0-4afe-8940-48e1ab8346ee" class="">Munição Convencional</h3></div><div style="display:contents" dir="auto"><ul id="27c9c06e-da43-435d-adc1-84c55766f595" class="bulleted-list"><li style="list-style-type:disc"><strong>Flechas Curtas/Munição para estilingue:</strong> 1 moeda por unidade</li></ul></div><div style="display:contents" dir="auto"><ul id="2df58a80-774b-804f-a6d8-ffc8c6870668" class="bulleted-list"><li style="list-style-type:disc"><strong>Flechas longas/Virotes:</strong> 2 moeda por unidade</li></ul></div><div style="display:contents" dir="auto"><p id="2df58a80-774b-80e0-bbcf-f55f595d5208" class="">para munições com “magia” outros valores podem ser aplicados pelo mestre</p></div></div></details></div><div style="display:contents" dir="auto"><hr id="032b3cff-521c-4f28-900f-4260dcf34a75"/></div><div style="display:contents" dir="auto"><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0">⚙️ Modificações Tecnológicas</summary><div class="indented"><div style="display:contents" dir="auto"><h3 id="c14367f9-b5f2-43f8-9ec2-67230f8e66d4" class="">Mira Aprimorada</h3></div><div style="display:contents" dir="auto"><ul id="413cc219-dbab-47e3-9d43-65c2606fa908" class="bulleted-list"><li style="list-style-type:disc"><strong>Custo:</strong> 500 moedas</li></ul></div><div style="display:contents" dir="auto"><ul id="2db76e59-e663-4bc8-be07-b0d49d848518" class="bulleted-list"><li style="list-style-type:disc"><strong>Efeito:</strong> +2 em rolagens de ataque à distância em  </li></ul></div><div style="display:contents" dir="auto"><ul id="4bbde4c4-411d-424f-b367-eeb01d142757" class="bulleted-list"><li style="list-style-type:disc"><strong>Aplicável a:</strong> Armas de alcance</li></ul></div><div style="display:contents" dir="auto"><h3 id="e576c823-9d53-484a-8415-5f239d2f34e8" class="">Tracionador potente</h3></div><div style="display:contents" dir="auto"><ul id="f5fcf870-feba-4a19-aceb-17f14a51669a" class="bulleted-list"><li style="list-style-type:disc"><strong>Custo:</strong> 400 moedas</li></ul></div><div style="display:contents" dir="auto"><ul id="66b1ba01-7646-4ae0-b340-300ca4663592" class="bulleted-list"><li style="list-style-type:disc"><strong>Efeito:</strong> +1 no alcance e +1 no dano da arma</li></ul></div><div style="display:contents" dir="auto"><ul id="9ae2fd79-399f-4555-a941-8670eedfbe03" class="bulleted-list"><li style="list-style-type:disc"><strong>Aplicável a:</strong> Armas de alcance</li></ul></div><div style="display:contents" dir="auto"><h3 id="2df58a80-774b-80b7-a67e-dd2c1732aeb1" class="">Liga metálica “magica”</h3></div><div style="display:contents" dir="auto"><ul id="2df58a80-774b-805b-8da0-d3da79abec88" class="bulleted-list"><li style="list-style-type:disc"><strong>Custo:</strong> 600 moedas</li></ul></div><div style="display:contents" dir="auto"><ul id="2df58a80-774b-80fc-94a7-f4716291ff53" class="bulleted-list"><li style="list-style-type:disc"><strong>Efeito:</strong> +2 dano</li></ul></div><div style="display:contents" dir="auto"><ul id="2df58a80-774b-8019-b268-db534d99e608" class="bulleted-list"><li style="list-style-type:disc"><strong>Aplicável a:</strong> Armas Corpo a Corpo</li></ul></div><div style="display:contents" dir="auto"><h3 id="2df58a80-774b-8046-b4a3-ecb03e341fde" class="">Lâmina Aerodinâmica </h3></div><div style="display:contents" dir="auto"><ul id="2df58a80-774b-808a-bf8d-f9cb3387a73b" class="bulleted-list"><li style="list-style-type:disc"><strong>Custo:</strong> 400 moedas</li></ul></div><div style="display:contents" dir="auto"><ul id="2df58a80-774b-801b-add5-f908a9fe943b" class="bulleted-list"><li style="list-style-type:disc"><strong>Efeito:</strong> modificador +2 de na agilidade utilizando a arma</li></ul></div><div style="display:contents" dir="auto"><ul id="2df58a80-774b-809e-a5bf-d8ac6bbc0fbc" class="bulleted-list"><li style="list-style-type:disc"><strong>Aplicável a:</strong> Armas Corpo a Corpo</li></ul></div></div></details></div><div style="display:contents" dir="auto"><hr id="399c187d-5a76-4f0e-843a-22aabfd26a82"/></div><div style="display:contents" dir="auto"><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0">🗡️ Modificações de Combate</summary><div class="indented"><div style="display:contents" dir="auto"><h3 id="3b87736a-40c1-462d-87df-afeff97cb84a" class="">Lâmina Serrilhada</h3></div><div style="display:contents" dir="auto"><ul id="265089e3-c990-4e33-aa71-50d5c78e9b28" class="bulleted-list"><li style="list-style-type:disc"><strong>Custo:</strong> 200 moedas</li></ul></div><div style="display:contents" dir="auto"><ul id="4a9a0f90-201a-43aa-a844-05c983913d15" class="bulleted-list"><li style="list-style-type:disc"><strong>Efeito:</strong> +1 dano, causa sangramento (1 dano por turno por 3 turnos)</li></ul></div><div style="display:contents" dir="auto"><ul id="7c0fd051-af27-47de-9c53-6aa6a7cad41c" class="bulleted-list"><li style="list-style-type:disc"><strong>Aplicável a:</strong> Armas cortantes</li></ul></div><div style="display:contents" dir="auto"><h3 id="b1a82cf2-7381-4a31-a780-a3df5b75839c" class="">Contrapeso</h3></div><div style="display:contents" dir="auto"><ul id="85fda3e2-15fb-4908-bc63-707419fa1e10" class="bulleted-list"><li style="list-style-type:disc"><strong>Custo:</strong> 100 moedas</li></ul></div><div style="display:contents" dir="auto"><ul id="8ae26d61-d62c-4ac8-9560-ccee06e350f1" class="bulleted-list"><li style="list-style-type:disc"><strong>Efeito:</strong> +1 dano com ataques versáteis (duas mãos)</li></ul></div><div style="display:contents" dir="auto"><ul id="c5ea1dcd-9212-4180-8198-b4eee0708f0d" class="bulleted-list"><li style="list-style-type:disc"><strong>Aplicável a:</strong> Armas de duas mãos</li></ul></div><div style="display:contents" dir="auto"><h3 id="e4a80a0c-8eaa-4376-9224-04d0aa546ddb" class="">Empunhadura Balanceada</h3></div><div style="display:contents" dir="auto"><ul id="547a0b80-ea29-415c-a1f0-29f00da17111" class="bulleted-list"><li style="list-style-type:disc"><strong>Custo:</strong> 150 moedas</li></ul></div><div style="display:contents" dir="auto"><ul id="f4577c6e-43d7-4410-b9f4-24ea89ee678a" class="bulleted-list"><li style="list-style-type:disc"><strong>Efeito:</strong> Modificador de +2 em  para o atacante</li></ul></div><div style="display:contents" dir="auto"><ul id="0f0d07a0-5a5a-4637-be53-fea22fd83cf0" class="bulleted-list"><li style="list-style-type:disc"><strong>Aplicável a:</strong> Armas corpo a corpo leves</li></ul></div></div></details></div><div style="display:contents" dir="auto"><hr id="5f2a0d28-6320-4b6a-8a53-0821721373c8"/></div><div style="display:contents" dir="auto"><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0">Manutenção e Durabilidade</summary><div class="indented"><div style="display:contents" dir="auto"><h3 id="a6d64365-e480-464b-ae6c-a3e8665d7cca" class="">Desgaste</h3></div><div style="display:contents" dir="auto"><p id="a5ce8046-d646-4c32-b23e-5d2318708a41" class="">Armas precisam de manutenção regular:</p></div><div style="display:contents" dir="auto"><ul id="1e472859-f2ef-4be7-be27-72505fea1343" class="bulleted-list"><li style="list-style-type:disc"><strong>Após 1 combate com falha crítica ou uso intenso a arma toma -1 de desgaste, caso chegue a zero, quebrará.</strong></li></ul></div><div style="display:contents" dir="auto"><p id="2df58a80-774b-801a-a32d-f987ff299fd6" class="">
+</p></div><div style="display:contents" dir="auto"><ul id="2df58a80-774b-8000-8645-cb3b51e16d9e" class="bulleted-list"><li style="list-style-type:disc">os danos podem ser remendados em um especialista adequado</li></ul></div></div></details></div><div style="display:contents" dir="auto"><hr id="d66b76d4-58e8-4a55-9e80-28e875222a65"/></div><div style="display:contents" dir="auto"><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0">Armas Improvisadas</summary><div class="indented"><div style="display:contents" dir="auto"><p id="ef2ebbff-acac-4905-a375-539102f46f63" class="">Em situações de desespero, objetos podem ser usados como armas:</p></div><div style="display:contents" dir="auto"><ul id="a5e6ee10-52f3-40c2-918d-f5b033d9451e" class="bulleted-list"><li style="list-style-type:disc"><strong>Dano:</strong> rode um d6 (1,2,3 = +0; 4,5,6 = +1)</li></ul></div><div style="display:contents" dir="auto"><ul id="173a7ae2-e7da-4ee6-b0ea-72a8ce1f2b73" class="bulleted-list"><li style="list-style-type:disc"><strong>Exemplos:</strong> Pedras, ferramentas, pedaços de metal</li></ul></div></div></details></div><div style="display:contents" dir="auto"><hr id="aed88a6f-a1fd-4c02-9f6d-9069f0e7cc8f"/></div><div style="display:contents" dir="auto"><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0">Armas Especiais</summary><div class="indented"><div style="display:contents" dir="auto"><p id="2df58a80-774b-80b1-8676-c8baf485a0a0" class="">Aqui ainda não teremos exemplos para não dar spoiler da campanha, mas futuramente eu adiciono, a ideia é que uma arma especial foi feita com uso de “magia” e possui, além de dano e modificadores, habilidades especiais</p></div></div></details></div><div style="display:contents" dir="auto"><hr id="7c4f43c5-7565-4da0-aeaf-b13bb551c9f6"/></div><div style="display:contents" dir="auto"><blockquote id="2b0e4abe-32dc-4432-9a02-63da5e75030a" class="">💡 <strong>Lembre-se:</strong> Em Wolf 1061c, sua arma pode salvar sua vida. Escolha com cuidado e mantenha-a sempre em perfeito estado!</blockquote></div><div style="display:contents" dir="auto"><p id="2df58a80-774b-8090-990a-fcb951d63cff" class="">
+</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

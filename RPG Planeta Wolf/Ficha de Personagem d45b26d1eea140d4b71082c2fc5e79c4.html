@@ -1,0 +1,714 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Ficha de Personagem</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="d45b26d1-eea1-40d4-b710-82c2fc5e79c4" class="page sans"><header><div class="page-header-icon undefined"><span class="icon">📁</span></div><h1 class="page-title" dir="auto">Ficha de Personagem</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h1 id="11046e45-540c-45cb-a03a-1b5728efced4" class="">Ficha de Personagem</h1></div><div style="display:contents" dir="auto"><hr id="6de5631f-6804-4953-8934-0b889fe95ac3"/></div><div style="display:contents" dir="auto"><h2 id="f213a607-6960-47ee-947e-d89803f69d63" class="">📝 Identificação</h2></div><div style="display:contents" dir="auto"><p id="df1f1294-bb6c-4c0c-aac6-9c9a5de30d46" class=""><strong>Nome do Personagem:</strong></p></div><div style="display:contents" dir="auto"><p id="1713fa76-fad8-4cfa-ab4b-fe8061111d94" class=""><strong>Jogador:</strong></p></div><div style="display:contents" dir="auto"><p id="d0c374bd-925d-4e81-80da-5f20e50309ad" class=""><strong>Raça:</strong></p></div><div style="display:contents" dir="auto"><p id="9bf443c6-34ff-4765-a391-1f166a76e22f" class=""><strong>Classe:</strong></p></div><div style="display:contents" dir="auto"><p id="a2ffb232-a4f4-4762-842f-3601731aca8e" class=""><strong>Descrição:</strong></p></div><div style="display:contents" dir="auto"><p id="d1c0aa1a-e5e9-4cf5-a19c-97aed1acf9f9" class=""><strong>História:</strong></p></div><div style="display:contents" dir="auto"><hr id="0a4bd66d-7462-4b43-acf5-893c09327078"/></div><div style="display:contents" dir="auto"><h2 id="9145db85-7df2-48cb-af67-566c52820397" class="">⚔️ Combate e Condição Física</h2></div><div style="display:contents" dir="auto"><p id="298949a4-2ac8-44f8-b946-71c18399f349" class=""><strong>Vida Máxima:</strong></p></div><div style="display:contents" dir="auto"><p id="16bd5248-2f03-498e-9272-e90c47ca3fab" class=""><strong>Vida Atual:</strong></p></div><div style="display:contents" dir="auto"><p id="2de58a80-774b-809f-9d5b-dd9282b383c5" class=""><strong>Energia Máxima:</strong></p></div><div style="display:contents" dir="auto"><p id="2de58a80-774b-8071-a386-ca170844c503" class=""><strong>Energia Atual:</strong></p></div><div style="display:contents" dir="auto"><p id="2de58a80-774b-802b-9bde-d7dc9cac00ef" class=""><strong>Iniciativa Máxima:</strong></p></div><div style="display:contents" dir="auto"><p id="2de58a80-774b-807d-872b-f44b85f3fd4f" class=""><strong>Iniciativa Atual:</strong></p></div><div style="display:contents" dir="auto"><hr id="30dc3443-3c77-4325-b53f-69b268b2301e"/></div><div style="display:contents" dir="auto"><h2 id="0223bad4-4e48-414f-aea4-c94fd4767b0d" class="">🎲 Ilhas de Habilidade</h2></div><div style="display:contents" dir="ltr"><table id="73706aff-a0ca-46e3-8a85-0bedebe98f50" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="3e75fc31-8071-452d-87c9-fcf578c827f5"><th id="kmx{" class="simple-table-header-color simple-table-header">Ilha</th><th id="faKv" class="simple-table-header-color simple-table-header">Valor </th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="2a2b9076-46ca-4fcd-a0e1-7040eb8d710d"><td id="kmx{" class="">Força</td><td id="faKv" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="97801d48-11ea-4d4c-84bb-e1c6f532b7b1"><td id="kmx{" class="">Agilidade</td><td id="faKv" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="e57f8144-0554-4538-a6d3-0c310a58dac1"><td id="kmx{" class="">Intelecto</td><td id="faKv" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="330b7948-4367-4707-af1b-8a4a6c93e05b"><td id="kmx{" class="">Diplomacia</td><td id="faKv" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="7f76dabf-e16c-4305-8db9-a9482606834a"><td id="kmx{" class="">Esquemas</td><td id="faKv" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="35d591c3-c295-4436-b766-100d02c4ce9b"><td id="kmx{" class="">Mercantil</td><td id="faKv" class=""></td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="3c249c2d-ceeb-4968-b62f-95d92c4207b4"/></div><div style="display:contents" dir="auto"><h2 id="605f9d06-10a4-4874-bee6-9ced8b3da933" class="">💪 Habilidades Específicas</h2></div><div style="display:contents" dir="auto"><h3 id="6f1d48f7-9a77-44f5-a6c3-5dc4efd1d8a3" class="">Força</h3></div><div style="display:contents" dir="ltr"><table id="17c603d3-c9aa-4672-90cc-4a23d2b02c15" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="159b8052-c619-4dd5-9547-3c519f0112bb"><th id="\`xx" class="simple-table-header-color simple-table-header">Atributo</th><th id="_DBK" class="simple-table-header-color simple-table-header">Valor</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="04f39d3a-63a3-442f-8226-aa12ac4ccf3e"><td id="\`xx" class="">Ataque</td><td id="_DBK" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="80c2da34-fa76-4668-85e6-b332e0c8dba6"><td id="\`xx" class="">Defesa</td><td id="_DBK" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="4c1d7301-b683-4822-869b-6139cd354e13"><td id="\`xx" class="">Vitalidade</td><td id="_DBK" class=""></td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h3 id="1ac37861-7f77-48fa-9ba7-3ae941f4f966" class="">Agilidade</h3></div><div style="display:contents" dir="ltr"><table id="1c7209c7-67e9-4e82-8899-0fee7a7337e8" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="775f0db6-fe61-4a37-99ea-2d9e55a5e389"><th id="ZPGt" class="simple-table-header-color simple-table-header">Atributo</th><th id="Yk;l" class="simple-table-header-color simple-table-header">Valor</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="11f2d8e0-c0d0-4451-a70d-93f67a8fcf38"><td id="ZPGt" class="">Velocidade de movimento</td><td id="Yk;l" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="af64086f-c69d-4bee-9359-2ca67d7de9fc"><td id="ZPGt" class="">Esquiva</td><td id="Yk;l" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="e6ad6098-a823-4927-9447-60976a7c0cbb"><td id="ZPGt" class="">Impulsão</td><td id="Yk;l" class=""></td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h3 id="de57c045-9b60-4530-a732-a5831bd63086" class="">Intelecto</h3></div><div style="display:contents" dir="ltr"><table id="539b79cd-aa5c-43b9-b3fc-644521680a21" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="65f46734-a56c-454c-9688-02e8ebe5da7c"><th id="&gt;J@c" class="simple-table-header-color simple-table-header">Atributo</th><th id="FjK&gt;" class="simple-table-header-color simple-table-header">Valor</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="206ed452-8242-46c2-9d44-1e69f1c37a68"><td id="&gt;J@c" class="">Investigação da Matéria</td><td id="FjK&gt;" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="a66e2598-52c4-4b38-8aea-2a86fd73f8d9"><td id="&gt;J@c" class="">Argumentação</td><td id="FjK&gt;" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="c5690f50-fe32-4ee0-bc60-b56a8d22226d"><td id="&gt;J@c" class="">Medicina</td><td id="FjK&gt;" class=""></td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h3 id="ecb8ce33-b4d6-44c4-9761-4f0cf1526a3d" class="">Esquemas</h3></div><div style="display:contents" dir="ltr"><table id="369194d5-e081-4cff-abe0-17632c2bcbe1" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="570d86d0-4766-4b10-9a5e-3e6518b9d176"><th id="Dn&gt;x" class="simple-table-header-color simple-table-header">Atributo</th><th id="s_D&gt;" class="simple-table-header-color simple-table-header">Valor</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="eeff828e-2719-4308-8503-17b2ef73a8b7"><td id="Dn&gt;x" class="">Persuasão</td><td id="s_D&gt;" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="6d748189-d76e-453b-9601-0f185f10ef33"><td id="Dn&gt;x" class="">Percepção</td><td id="s_D&gt;" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="a2220428-e85b-4225-ab58-e972170c591d"><td id="Dn&gt;x" class="">Investigação</td><td id="s_D&gt;" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="f499af47-ec91-418c-9fff-e39ac1f66617"><td id="Dn&gt;x" class="">Furtividade</td><td id="s_D&gt;" class=""></td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h3 id="8390821c-8780-4f96-808d-1479827dd3e8" class="">Mercantil</h3></div><div style="display:contents" dir="ltr"><table id="98b04bb4-3bc1-4a80-abaa-9833036a08ce" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="99fa0d3d-97b9-4257-b06f-6ae3efe24d0a"><th id="HvvI" class="simple-table-header-color simple-table-header">Atributo</th><th id="hyEB" class="simple-table-header-color simple-table-header">Valor</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="29166e20-0e4e-46d4-881a-af32ab6bb4d1"><td id="HvvI" class="">Pechinchar</td><td id="hyEB" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="388ab1c5-7438-4835-9862-cf5bd832a08e"><td id="HvvI" class="">Dourar a pílula</td><td id="hyEB" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="2de58a80-774b-8005-8c48-f589e8c3058c"><td id="HvvI" class="">Navegação</td><td id="hyEB" class=""></td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="59a10822-c648-4476-843d-1be82b45c144"/></div><div style="display:contents" dir="auto"><h2 id="d700e7a5-1308-4dfc-a6c1-26129d9e9543" class="">🤝 Relações Importantes</h2></div><div style="display:contents" dir="ltr"><table id="d4dcfb2d-6f55-44f1-8b2d-572996d15fdd" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="b131cb11-c00c-47dc-b6d5-0b43d3300462"><th id="hMOG" class="simple-table-header-color simple-table-header" style="width:182px">Personagem</th><th id="vpOh" class="simple-table-header-color simple-table-header" style="width:141px">Valor</th><th id="Qj[t" class="simple-table-header-color simple-table-header" style="width:698px">Descrição</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="6a974bb1-8cfe-45b5-b7f7-5d7e407f42e3"><td id="hMOG" class="" style="width:182px"></td><td id="vpOh" class="" style="width:141px"></td><td id="Qj[t" class="" style="width:698px"></td></tr></div><div style="display:contents" dir="ltr"><tr id="050f1ecf-220e-484c-b4f8-b0ff12803cd9"><td id="hMOG" class="" style="width:182px"></td><td id="vpOh" class="" style="width:141px"></td><td id="Qj[t" class="" style="width:698px"></td></tr></div><div style="display:contents" dir="ltr"><tr id="2ff402ff-b850-499b-8942-15779ad88937"><td id="hMOG" class="" style="width:182px"></td><td id="vpOh" class="" style="width:141px"></td><td id="Qj[t" class="" style="width:698px"></td></tr></div><div style="display:contents" dir="ltr"><tr id="3f4fc71f-2a73-46fc-b173-6585080b2a37"><td id="hMOG" class="" style="width:182px"></td><td id="vpOh" class="" style="width:141px"></td><td id="Qj[t" class="" style="width:698px"></td></tr></div><div style="display:contents" dir="ltr"><tr id="34efe76a-5464-42d7-9965-8592aed53bed"><td id="hMOG" class="" style="width:182px"></td><td id="vpOh" class="" style="width:141px"></td><td id="Qj[t" class="" style="width:698px"></td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="4b0ba704-e60e-4543-8e62-c34e8e147023"/></div><div style="display:contents" dir="auto"><h2 id="54dcd5e6-9f2d-40ec-a0ea-d3ace88f3d8c" class="">🎒 Equipamentos Equipados</h2></div><div style="display:contents" dir="auto"><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0">Arma</summary><div class="indented"><div style="display:contents" dir="auto"><ul id="2de58a80-774b-8045-81a9-ce9e22a269e8" class="bulleted-list"><li style="list-style-type:disc">Nome:</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-80bf-866b-e8e84751563c" class="bulleted-list"><li style="list-style-type:disc">Dano:</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-80c8-aaad-cb5ddff20ea3" class="bulleted-list"><li style="list-style-type:disc">Modificador:</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-808f-9bbe-e0db5154f3e6" class="bulleted-list"><li style="list-style-type:disc">Durabilidade:</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-80a3-bb0e-db89e7cc64e6" class="bulleted-list"><li style="list-style-type:disc">Preço:</li></ul></div></div></details></div><div style="display:contents" dir="auto"><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0">Armadura:</summary><div class="indented"><div style="display:contents" dir="auto"><ul id="2de58a80-774b-80ea-bb51-fe0cf3103d60" class="bulleted-list"><li style="list-style-type:disc">Nome:</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-8019-a30d-c16509ec7ead" class="bulleted-list"><li style="list-style-type:disc">Defesa:</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-808d-9a27-c61bdbb1a281" class="bulleted-list"><li style="list-style-type:disc">Modificador:</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-8065-8f78-d416e6db5420" class="bulleted-list"><li style="list-style-type:disc">Durabilidade:</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-8099-9baf-dc8423c2d140" class="bulleted-list"><li style="list-style-type:disc">Preço:</li></ul></div></div></details></div><div style="display:contents" dir="auto"><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0">Item secundário (aqui podemos inserir arma secundária, escudo, ou qualquer item que dê modificador ao personagem):</summary><div class="indented"><div style="display:contents" dir="auto"><ul id="2de58a80-774b-8080-88d7-e8f176732b58" class="bulleted-list"><li style="list-style-type:disc">Nome:</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-8016-83cd-eebbd733a2c4" class="bulleted-list"><li style="list-style-type:disc">Modificador:</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-80c2-a022-f1c5b2380b4b" class="bulleted-list"><li style="list-style-type:disc">Durabilidade:</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-8048-9d39-fd7ce4e0ff4b" class="bulleted-list"><li style="list-style-type:disc">Preço:</li></ul></div></div></details></div><div style="display:contents" dir="auto"><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0">Guarda volumes:</summary><div class="indented"><div style="display:contents" dir="auto"><ul id="2de58a80-774b-8040-a6c8-c67d66a4f849" class="bulleted-list"><li style="list-style-type:disc">Nome:</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-80be-9823-e2a95febf115" class="bulleted-list"><li style="list-style-type:disc">Espaço:</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-8035-bc84-fb38b84201ce" class="bulleted-list"><li style="list-style-type:disc">Durabilidade:</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-8093-b5e2-fe10f41ce9b7" class="bulleted-list"><li style="list-style-type:disc">Preço:</li></ul></div></div></details></div><div style="display:contents" dir="auto"><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0">Montaria:</summary><div class="indented"><div style="display:contents" dir="auto"><ul id="2de58a80-774b-8039-9bc2-e2ec43f8a615" class="bulleted-list"><li style="list-style-type:disc">Nome:</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-8030-9b52-e1d5830d8068" class="bulleted-list"><li style="list-style-type:disc">Vida:</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-80a4-8276-d2d4a96b0499" class="bulleted-list"><li style="list-style-type:disc">Dano:</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-8066-98af-f30c90502c60" class="bulleted-list"><li style="list-style-type:disc">Defesa:</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-80bb-92fc-f608a7e148d6" class="bulleted-list"><li style="list-style-type:disc">Modificador:</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-800c-838e-ffacf7f719f4" class="bulleted-list"><li style="list-style-type:disc">Preço:</li></ul></div></div></details></div><div style="display:contents" dir="auto"><hr id="29e27423-cc4b-4245-8b45-acc0e7112ce0"/></div><div style="display:contents" dir="auto"><h2 id="97add829-513b-4d48-8407-358762909a72" class="">📦 Inventário</h2></div><div style="display:contents" dir="auto"><p id="adbf829b-d191-460e-9a80-575d481650b9" class="">Pode levar um item médio ou dois pequenos nas mãos mais o que couber em seu Guarda volumes</p></div><div style="display:contents" dir="auto"><h3 id="2de58a80-774b-80da-bc4b-d70d9cfe478b" class="">itens pequenos:</h3></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-80c6-b0c7-cd6b6c29f0f9" class="bulleted-list"><li style="list-style-type:disc"></li></ul></div><div style="display:contents" dir="auto"><h3 id="2de58a80-774b-806d-a5cd-ee102a6f979f" class="">itens médios:</h3></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-8064-8135-d4f535a0d65b" class="bulleted-list"><li style="list-style-type:disc"></li></ul></div><div style="display:contents" dir="auto"><h3 id="2de58a80-774b-800e-987a-ffc212b1a9d5" class="">itens grandes:</h3></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-801a-ab85-cb9b065b3dff" class="bulleted-list"><li style="list-style-type:disc"></li></ul></div><div style="display:contents" dir="auto"><hr id="951f67d9-9fec-4066-badc-6086b29f9733"/></div><div style="display:contents" dir="auto"><h2 id="492d6607-0c52-4ae3-a4a8-4fa0f58f54b4" class="">📓 Anotações</h2></div><div style="display:contents" dir="auto"><ul id="cb16eb5f-cd6c-48ce-b1f5-330ff3f1fad2" class="bulleted-list"><li style="list-style-type:disc"></li></ul></div><div style="display:contents" dir="auto"><ul id="53185fe8-b174-4fb5-85f6-1b24ea3d329d" class="bulleted-list"><li style="list-style-type:disc"></li></ul></div><div style="display:contents" dir="auto"><ul id="276dfb98-7f73-477b-9f75-832f3bce7239" class="bulleted-list"><li style="list-style-type:disc"></li></ul></div><div style="display:contents" dir="auto"><ul id="463f42a7-e7c3-4253-a8df-906bf9c58350" class="bulleted-list"><li style="list-style-type:disc"></li></ul></div><div style="display:contents" dir="auto"><ul id="d12e2bec-94ae-4eec-a9bb-eb5856754d93" class="bulleted-list"><li style="list-style-type:disc"></li></ul></div><div style="display:contents" dir="auto"><hr id="2df58a80-774b-8039-9022-f2034d57b45d"/></div><div style="display:contents" dir="auto"><h2 id="2df58a80-774b-8065-9b5a-f6c18ee9be5d" class="">👻 Modificadores</h2></div><div style="display:contents" dir="auto"><ul id="2df58a80-774b-801d-935a-e4190e52620e" class="bulleted-list"><li style="list-style-type:disc"></li></ul></div><div style="display:contents" dir="auto"><ul id="2df58a80-774b-80e0-819b-eac78e2c9230" class="bulleted-list"><li style="list-style-type:disc"></li></ul></div><div style="display:contents" dir="auto"><ul id="2df58a80-774b-80f0-bf15-ccb9cb983d07" class="bulleted-list"><li style="list-style-type:disc"></li></ul></div><div style="display:contents" dir="auto"><ul id="2df58a80-774b-8019-87ee-ee46fd5b2a65" class="bulleted-list"><li style="list-style-type:disc"></li></ul></div><div style="display:contents" dir="auto"><ul id="2df58a80-774b-8093-98c9-ea5e75d99fca" class="bulleted-list"><li style="list-style-type:disc"></li></ul></div><div style="display:contents" dir="auto"><p id="2df58a80-774b-80d5-81bb-cfef44f33ebb" class="">
+</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

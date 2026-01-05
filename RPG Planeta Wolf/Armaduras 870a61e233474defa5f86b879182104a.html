@@ -1,0 +1,713 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Armaduras</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="870a61e2-3347-4def-a5f8-6b879182104a" class="page sans"><header><div class="page-header-icon undefined"><span class="icon">🦾</span></div><h1 class="page-title" dir="auto">Armaduras</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><p id="c68859b6-3c8e-4375-93b7-7ad305d1fedd" class="">Um guia completo sobre armaduras disponíveis em Wolf 1061c, projetadas para proteção contra combate e condições ambientais extremas.</p></div><div style="display:contents" dir="auto"><hr id="6fc3f055-8a3f-44e1-9fab-50f2bef90b98"/></div><div style="display:contents" dir="auto"><h2 id="37e8639b-24dc-4883-83bd-e84248bac687" class="">Sobre as Armaduras</h2></div><div style="display:contents" dir="auto"><p id="5a972d68-8d55-4923-b30f-2b07b7588ebe" class="">Em Wolf 1061c, armaduras não servem apenas para proteção contra armas. Elas são <strong>sistemas de sobrevivência</strong> essenciais que protegem contra temperaturas extremas, radiação estelar, atmosfera tóxica e perigos naturais do planeta.</p></div><div style="display:contents" dir="auto"><blockquote id="8fdcb6b1-9c8a-4cab-8654-6bb920d57544" class="">💡 <strong>Importante:</strong> Toda armadura em Wolf 1061c oferece algum nível de proteção ambiental. A qualidade e duração dessa proteção variam conforme o tipo.</blockquote></div><div style="display:contents" dir="auto"><hr id="5fe5136b-48f6-460c-800d-4728ee051093"/></div><div style="display:contents" dir="auto"><details open=""><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0">Categorias de Armadura</summary><div class="indented"><div style="display:contents" dir="auto"><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0">🪶 Armaduras Leves</summary><div class="indented"><div style="display:contents" dir="auto"><p id="09965c45-8956-4022-9623-57606e4205ee" class="">Ideais para agilidade e mobilidade, com proteção básica.</p></div><div style="display:contents" dir="auto"><p id="b88302ac-9eec-4420-95cc-a9dc6f822fc3" class=""><strong>Características:</strong></p></div><div style="display:contents" dir="auto"><ul id="09ef14d9-155f-48e1-9bc1-8b9152054935" class="bulleted-list"><li style="list-style-type:disc">Não impõe desvantagem em testes de Furtividade ou agilidade</li></ul></div><div style="display:contents" dir="auto"><h3 id="4cae4ec5-4629-4316-aa93-85ab743fc999" class="">Vestes Térmicas</h3></div><div style="display:contents" dir="auto"><ul id="2cbf39c2-38f6-4a0f-9eac-0d1ad973faff" class="bulleted-list"><li style="list-style-type:disc"><strong>Defesa:</strong> +0</li></ul></div><div style="display:contents" dir="auto"><ul id="2df58a80-774b-8090-9b12-fd0368f2c0c1" class="bulleted-list"><li style="list-style-type:disc"><strong>modificador:</strong> +1 de furtividade em quem a utiliza</li></ul></div><div style="display:contents" dir="auto"><ul id="3675e38e-bd81-413d-9b4f-f13f36a61227" class="bulleted-list"><li style="list-style-type:disc"><strong>Custo:</strong> 50 moedas</li></ul></div><div style="display:contents" dir="auto"><ul id="2f5a30b5-0f1c-4a23-ad50-12d382091a46" class="bulleted-list"><li style="list-style-type:disc"><strong>Proteção Ambiental:</strong> +2</li></ul></div><div style="display:contents" dir="auto"><ul id="ce7e5002-dc1d-4954-befa-d589d880d1df" class="bulleted-list"><li style="list-style-type:disc"><strong>Descrição:</strong> Tecido isolante básico com camadas reguladoras de temperatura</li></ul></div><div style="display:contents" dir="auto"><h3 id="114833e6-e109-44ac-b38d-4301ee0de310" class="">Couro Tratado</h3></div><div style="display:contents" dir="auto"><ul id="739a4bbb-d6ee-45ea-92d4-924582f7b4a5" class="bulleted-list"><li style="list-style-type:disc"><strong>Defesa:</strong> +1</li></ul></div><div style="display:contents" dir="auto"><ul id="dba2a863-264f-4f36-8672-a32a5d11e0ba" class="bulleted-list"><li style="list-style-type:disc"><strong>Custo:</strong> 100 moedas</li></ul></div><div style="display:contents" dir="auto"><ul id="3c3c93d5-2fd7-4b0f-83b8-592ac56b3d08" class="bulleted-list"><li style="list-style-type:disc"><strong>Proteção Ambiental:</strong>  +1</li></ul></div><div style="display:contents" dir="auto"><ul id="f6cfec83-a5d4-4317-995c-5a5c4efe229a" class="bulleted-list"><li style="list-style-type:disc"><strong>Descrição:</strong> Couro de criaturas nativas, naturalmente resistente ao calor e ao frio</li></ul></div><div style="display:contents" dir="auto"><h3 id="30b74c6e-ec27-4144-adc5-023770d34b23" class="">Traje de Explorador</h3></div><div style="display:contents" dir="auto"><ul id="a3c7bbd8-b9dd-4e41-925b-cbf3eb08feca" class="bulleted-list"><li style="list-style-type:disc"><strong>Defesa:</strong> +0</li></ul></div><div style="display:contents" dir="auto"><ul id="2df58a80-774b-8082-aa43-f1e1b5cccf9a" class="bulleted-list"><li style="list-style-type:disc"><strong>modificador:</strong> +1 de velocidade de movimento</li></ul></div><div style="display:contents" dir="auto"><ul id="36879f81-a5e4-45fd-9bdb-7bdfc2ae32c3" class="bulleted-list"><li style="list-style-type:disc"><strong>Custo:</strong> 250 moedas</li></ul></div><div style="display:contents" dir="auto"><ul id="e9ba6cbf-aff3-4b37-968a-e24fb55f3468" class="bulleted-list"><li style="list-style-type:disc"><strong>Proteção Ambiental:</strong> +3</li></ul></div><div style="display:contents" dir="auto"><ul id="e991f1dd-0a68-4d3b-addb-41b8b1f668b2" class="bulleted-list"><li style="list-style-type:disc"><strong>Descrição:</strong> Conjunto completo com bolsos, isolamento térmico e capuz</li></ul></div></div></details></div><div style="display:contents" dir="auto"><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0">🛡️ Armaduras Médias</summary><div class="indented"><div style="display:contents" dir="auto"><p id="56e21d73-e0b1-40ed-8df6-bb073f852851" class="">Equilíbrio entre proteção e mobilidade.</p></div><div style="display:contents" dir="auto"><p id="4cf353b2-4f98-41fc-9617-238c8541588a" class=""><strong>Características:</strong></p></div><div style="display:contents" dir="auto"><ul id="0ad5366b-368f-41d4-b33e-99e60b8231ac" class="bulleted-list"><li style="list-style-type:disc">Proteção ambiental moderada</li></ul></div><div style="display:contents" dir="auto"><ul id="4c8bf22d-dfb6-473f-a5a3-257f1b2546b7" class="bulleted-list"><li style="list-style-type:disc">Proficiência necessária para uso efetivo</li></ul></div><div style="display:contents" dir="auto"><h3 id="9c8e20bb-1495-431f-a4c7-ddf3f866b03b" class="">Armadura de Placas Térmicas</h3></div><div style="display:contents" dir="auto"><ul id="2df58a80-774b-80b8-9222-e20699108d6b" class="bulleted-list"><li style="list-style-type:disc"><strong>Força Mínima:</strong> 2</li></ul></div><div style="display:contents" dir="auto"><ul id="2df58a80-774b-80be-8d41-cfc31ed5ba96" class="bulleted-list"><li style="list-style-type:disc"><strong>Defesa:</strong> +4</li></ul></div><div style="display:contents" dir="auto"><ul id="2df58a80-774b-8066-93ee-c0301b5b4407" class="bulleted-list"><li style="list-style-type:disc"><strong>modificador:</strong> -2 de agilidade em quem a utiliza</li></ul></div><div style="display:contents" dir="auto"><ul id="2df58a80-774b-80b2-9cef-c3d032515e1a" class="bulleted-list"><li style="list-style-type:disc"><strong>Custo:</strong> 400 moedas</li></ul></div><div style="display:contents" dir="auto"><ul id="2df58a80-774b-80e2-8052-c3f779587ca5" class="bulleted-list"><li style="list-style-type:disc"><strong>Proteção Ambiental:</strong> +6</li></ul></div><div style="display:contents" dir="auto"><ul id="2df58a80-774b-806f-a399-fa9b290f189c" class="bulleted-list"><li style="list-style-type:disc"><strong>Descrição:</strong> Placas metálicas com cristais térmicos integrados que regulam temperatura</li></ul></div><div style="display:contents" dir="auto"><h3 id="b33922e8-6a4b-4e0d-9dd1-b1d9b5d3ce4e" class="">Traje Pressurizado</h3></div><div style="display:contents" dir="auto"><ul id="f60958eb-b6b3-42c1-92f0-30a6b44d7cfb" class="bulleted-list"><li style="list-style-type:disc"><strong>Defesa:</strong> +2</li></ul></div><div style="display:contents" dir="auto"><ul id="2df58a80-774b-800e-8528-de9ee4bc8b0c" class="bulleted-list"><li style="list-style-type:disc"><strong>modificador:</strong> +1 de furtividade em quem a utiliza</li></ul></div><div style="display:contents" dir="auto"><ul id="750baab6-ed0a-4d89-97d9-8ccea046d057" class="bulleted-list"><li style="list-style-type:disc"><strong>Custo:</strong> 750 moedas</li></ul></div><div style="display:contents" dir="auto"><ul id="71f8ba50-c25b-401b-94e0-a9e3b733f094" class="bulleted-list"><li style="list-style-type:disc"><strong>Proteção Ambiental:</strong> +5</li></ul></div><div style="display:contents" dir="auto"><ul id="129829d4-ca14-4d5b-b01a-c77cb5ffe602" class="bulleted-list"><li style="list-style-type:disc"><strong>Descrição:</strong> Traje selado com sistema de suporte de vida básico</li></ul></div><div style="display:contents" dir="auto"><h3 id="60681c82-07ec-4594-b3b2-ad1740bcff4a" class="">Armadura Adaptativa</h3></div><div style="display:contents" dir="auto"><ul id="2df58a80-774b-8038-91bb-c47f301f8a78" class="bulleted-list"><li style="list-style-type:disc"><strong>Força Mínima:</strong> 1</li></ul></div><div style="display:contents" dir="auto"><ul id="1aaf8311-ade1-44f1-97c7-83385ffe213c" class="bulleted-list"><li style="list-style-type:disc"><strong>Defesa:</strong> +3</li></ul></div><div style="display:contents" dir="auto"><ul id="2df58a80-774b-808b-9a04-c6cb43f4cb9a" class="bulleted-list"><li style="list-style-type:disc"><strong>modificador:</strong> -1 de agilidade em quem a utiliza</li></ul></div><div style="display:contents" dir="auto"><ul id="b592abdb-6af3-476c-bb3e-17808bd139cf" class="bulleted-list"><li style="list-style-type:disc"><strong>Custo:</strong> 1000 moedas</li></ul></div><div style="display:contents" dir="auto"><ul id="0b6d3b5b-9f35-453c-9de5-f9c27418dcbc" class="bulleted-list"><li style="list-style-type:disc"><strong>Proteção Ambiental: +7</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="4daa86b0-e718-40ae-963c-f12bac8d5244" class="bulleted-list"><li style="list-style-type:disc"><strong>Descrição:</strong> Tecnologia que ajusta propriedades conforme o ambiente</li></ul></div></div></details></div><div style="display:contents" dir="auto"><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0">🏰 Armaduras Pesadas</summary><div class="indented"><div style="display:contents" dir="auto"><p id="a2bf529d-3c79-43c1-ac85-f8da59ad9613" class="">Máxima proteção, com mobilidade reduzida.</p></div><div style="display:contents" dir="auto"><p id="71f86fa7-e645-4909-bc1d-13d64a742419" class=""><strong>Características:</strong></p></div><div style="display:contents" dir="auto"><ul id="07639622-5ae7-4678-bec8-92a11afbf8b4" class="bulleted-list"><li style="list-style-type:disc">Impõe desvantagem em testes de Furtividade</li></ul></div><div style="display:contents" dir="auto"><ul id="813315c9-8a88-475d-92a5-3bc26c62fee7" class="bulleted-list"><li style="list-style-type:disc">Excelente proteção ambiental </li></ul></div><div style="display:contents" dir="auto"><ul id="cbe79b0e-f796-4eae-ad4c-9516cc787186" class="bulleted-list"><li style="list-style-type:disc">Requer Força mínima</li></ul></div><div style="display:contents" dir="auto"><h3 id="11dfd450-f651-4d67-adc2-6bfabaf57b8c" class="">Armadura de Combate Reforçada</h3></div><div style="display:contents" dir="auto"><ul id="2df58a80-774b-80d7-a745-f4c763c5915c" class="bulleted-list"><li style="list-style-type:disc"><strong>Força Mínima:</strong> 5</li></ul></div><div style="display:contents" dir="auto"><ul id="2df58a80-774b-8053-bbee-d32764716c58" class="bulleted-list"><li style="list-style-type:disc"><strong>Defesa:</strong> +4</li></ul></div><div style="display:contents" dir="auto"><ul id="2df58a80-774b-805a-b2d2-d63e879a846b" class="bulleted-list"><li style="list-style-type:disc"><strong>modificador:</strong> -4 de agilidade em quem a utiliza</li></ul></div><div style="display:contents" dir="auto"><ul id="2df58a80-774b-801f-996a-e627dadecd3e" class="bulleted-list"><li style="list-style-type:disc"><strong>Custo:</strong> 1.500 moedas</li></ul></div><div style="display:contents" dir="auto"><ul id="2df58a80-774b-80d3-aaa7-eede369d27a3" class="bulleted-list"><li style="list-style-type:disc"><strong>Proteção Ambiental:</strong> +10</li></ul></div><div style="display:contents" dir="auto"><ul id="2df58a80-774b-8091-9851-c9c28265891f" class="bulleted-list"><li style="list-style-type:disc"><strong>Descrição:</strong> Placas metálicas pesadas com reforços estruturais</li></ul></div><div style="display:contents" dir="auto"><h3 id="b1935458-93bb-401e-9665-8cdc0bcdcba3" class="">Exotraje Militar</h3></div><div style="display:contents" dir="auto"><ul id="2df58a80-774b-80b0-89c5-cb80fd266244" class="bulleted-list"><li style="list-style-type:disc"><strong>Força Mínima:</strong> 6</li></ul></div><div style="display:contents" dir="auto"><ul id="7a9fb289-38e4-4fba-9eaa-0a2b82390968" class="bulleted-list"><li style="list-style-type:disc"><strong>Defesa:</strong> +5</li></ul></div><div style="display:contents" dir="auto"><ul id="2df58a80-774b-80b6-88e4-e0120372d8dd" class="bulleted-list"><li style="list-style-type:disc"><strong>modificador:</strong> -5 de agilidade em quem a utiliza</li></ul></div><div style="display:contents" dir="auto"><ul id="2a826c33-7517-4304-b2f1-a00eb594a594" class="bulleted-list"><li style="list-style-type:disc"><strong>Custo:</strong> 3.000 moedas</li></ul></div><div style="display:contents" dir="auto"><ul id="62540921-96a4-452f-8ab3-9da5a8407740" class="bulleted-list"><li style="list-style-type:disc"><strong>Proteção Ambiental:</strong> +15</li></ul></div><div style="display:contents" dir="auto"><ul id="f3361ec8-8eee-4b66-abe1-76fb5491331e" class="bulleted-list"><li style="list-style-type:disc"><strong>Descrição:</strong> Armadura militar de alta tecnologia com selagem completa</li></ul></div><div style="display:contents" dir="auto"><h3 id="18d2051d-c52d-4c45-afec-8220d46d78ba" class="">Armadura Titânica</h3></div><div style="display:contents" dir="auto"><ul id="cb830921-ff44-4aca-8fa0-002cc1a53066" class="bulleted-list"><li style="list-style-type:disc"><strong>Força Mínima:</strong> 8</li></ul></div><div style="display:contents" dir="auto"><ul id="4bab04bc-e4f6-460a-9b3d-6162b7205e54" class="bulleted-list"><li style="list-style-type:disc"><strong>Defesa:</strong> +7</li></ul></div><div style="display:contents" dir="auto"><ul id="395ed1eb-b221-4412-b7e3-ab890a96dcc1" class="bulleted-list"><li style="list-style-type:disc"><strong>modificador:</strong> -7 de agilidade em quem a utiliza</li></ul></div><div style="display:contents" dir="auto"><ul id="a926121c-872d-462c-b375-a3d31e9cf16b" class="bulleted-list"><li style="list-style-type:disc"><strong>Custo:</strong> 5.000 moedas</li></ul></div><div style="display:contents" dir="auto"><ul id="49c71f84-d3b6-41ad-af26-0e17f3f08a93" class="bulleted-list"><li style="list-style-type:disc"><strong>Proteção Ambiental:</strong> +12</li></ul></div><div style="display:contents" dir="auto"><ul id="16aadebb-b2af-446b-be52-62b4aa1557e7" class="bulleted-list"><li style="list-style-type:disc"><strong>Descrição:</strong> O máximo em proteção pessoal, usada por guardas de elite</li></ul></div></div></details></div></div></details></div><div style="display:contents" dir="auto"><hr id="b53f0d8e-d06e-4fcd-87be-fbc51ccfb479"/></div><div style="display:contents" dir="auto"><details open=""><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0">Escudos</summary><div class="indented"><div style="display:contents" dir="auto"><p id="47d8e517-123e-408d-9531-fd00bdbb9520" class="">Escudos adicionam proteção extra e podem ter funções especiais.</p></div><div style="display:contents" dir="auto"><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0">Escudo Básico</summary><div class="indented"><div style="display:contents" dir="auto"><ul id="d53cb4eb-6c55-4802-b294-859c3a549fbc" class="bulleted-list"><li style="list-style-type:disc"><strong>Defesa:</strong> +1</li></ul></div><div style="display:contents" dir="auto"><ul id="8c227233-5b90-4286-85da-4b53f5fa1eaa" class="bulleted-list"><li style="list-style-type:disc"><strong>Tamanho:</strong> médio</li></ul></div><div style="display:contents" dir="auto"><ul id="5f6c7854-e441-442a-b78f-a9999d808cd0" class="bulleted-list"><li style="list-style-type:disc"><strong>Custo:</strong> 50 moedas</li></ul></div><div style="display:contents" dir="auto"><ul id="12e0fe3b-ca52-46b1-b803-3d37dfe65e26" class="bulleted-list"><li style="list-style-type:disc"><strong>Descrição:</strong> Escudo simples de metal </li></ul></div></div></details></div><div style="display:contents" dir="auto"><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0">Escudo Pesado</summary><div class="indented"><div style="display:contents" dir="auto"><ul id="208c69e2-f8b8-4272-92ef-9a1949730d67" class="bulleted-list"><li style="list-style-type:disc"><strong>Defesa:</strong> +2</li></ul></div><div style="display:contents" dir="auto"><ul id="aa082b08-df6c-4377-98eb-fcd64e30838c" class="bulleted-list"><li style="list-style-type:disc"><strong>Tamanho:</strong> Grande</li></ul></div><div style="display:contents" dir="auto"><ul id="e3f56459-3bc6-45d9-93e1-e24b56bb4d41" class="bulleted-list"><li style="list-style-type:disc"><strong>Custo:</strong> 200 moedas</li></ul></div><div style="display:contents" dir="auto"><ul id="09ddf5a2-8c24-45be-b13d-5ee854c2772a" class="bulleted-list"><li style="list-style-type:disc"><strong>Descrição:</strong> Escudo grande e forte</li></ul></div></div></details></div><div style="display:contents" dir="auto"><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0">Escudo “magico”</summary><div class="indented"><div style="display:contents" dir="auto"><ul id="2df58a80-774b-80b6-b5c8-c022f5577cb7" class="bulleted-list"><li style="list-style-type:disc"><strong>Defesa:</strong> +3</li></ul></div><div style="display:contents" dir="auto"><ul id="2df58a80-774b-80ae-8d7a-cf28478ef971" class="bulleted-list"><li style="list-style-type:disc"><strong>Tamanho:</strong> Grande</li></ul></div><div style="display:contents" dir="auto"><ul id="2df58a80-774b-8043-bdc8-d3a1ea4a8987" class="bulleted-list"><li style="list-style-type:disc"><strong>Custo:</strong> 600 moedas</li></ul></div><div style="display:contents" dir="auto"><ul id="2df58a80-774b-80d1-bc83-dd4f1fea8e24" class="bulleted-list"><li style="list-style-type:disc"><strong>Descrição:</strong> Escudo com capacidade de devolver o ataque (d20 com resultado maior ou igual a 14)</li></ul></div></div></details></div></div></details></div><div style="display:contents" dir="auto"><hr id="fe1fa996-e0fc-478c-8d98-82f0f1bd7484"/></div><div style="display:contents" dir="auto"><details open=""><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0">Modificações de Armadura</summary><div class="indented"><div style="display:contents" dir="auto"><p id="31c88ac0-f891-40ab-bdb8-8ef51c4274fd" class="">Armaduras podem receber modificações para melhorar suas capacidades.</p></div><div style="display:contents" dir="auto"><h3 id="9d27876f-9eb4-4b7a-b1be-731578c6b1cb" class="">🔧 Modificações Térmicas</h3></div><div style="display:contents" dir="auto"><ul id="9cbafdb9-de55-49e4-9215-9625a63f889b" class="bulleted-list"><li style="list-style-type:disc"><strong>Isolamento Reforçado:</strong> +2 de proteção ambiental (200 moedas)</li></ul></div><div style="display:contents" dir="auto"><ul id="c106330e-a3c4-4412-a446-1523f7ec5055" class="bulleted-list"><li style="list-style-type:disc"><strong>Cristais de Refrigeração:</strong> +4 contra calor extremo (300 moedas)</li></ul></div><div style="display:contents" dir="auto"><ul id="a62d0838-ee7c-4be6-85fe-ff591b6dedea" class="bulleted-list"><li style="list-style-type:disc"><strong>Aquecedores Integrados:</strong> +4 contra frio extremo (300 moedas)</li></ul></div><div style="display:contents" dir="auto"><h3 id="63b34191-3884-446b-b292-7b2722d49fe7" class="">⚙️ Modificações Tecnológicas</h3></div><div style="display:contents" dir="auto"><ul id="91f6ee55-1633-4a43-90ef-be114199ecd0" class="bulleted-list"><li style="list-style-type:disc"><strong>Scanner Ambiental:</strong> Detecta áreas seguras para o grupo passar (+3 de proteção ambiental para todos do grupo) (300 moedas)</li></ul></div><div style="display:contents" dir="auto"><ul id="54650219-e730-4547-83b0-11a1dd8a0277" class="bulleted-list"><li style="list-style-type:disc"><strong>Reanimador misterioso:</strong> 1 cura automática ao atingir 0 PV (600 moedas)</li></ul></div><div style="display:contents" dir="auto"><h3 id="6d2256ac-6088-49fb-a0e5-7edc99090059" class="">🛠️ Modificações de Combate</h3></div><div style="display:contents" dir="auto"><ul id="e19df8cb-5f84-4baf-a3a6-97cb5cdfd440" class="bulleted-list"><li style="list-style-type:disc"><strong>Espinhos Retrateis:</strong> Causa 1 dano a atacantes em corpo a corpo (400 moedas)</li></ul></div><div style="display:contents" dir="auto"><ul id="2279cc94-2d3b-4714-a7bc-38d4e5b106e5" class="bulleted-list"><li style="list-style-type:disc"><strong>Placas Reforçadas:</strong> +1 de defesa, +1 de força mínima (400 moedas)</li></ul></div><div style="display:contents" dir="auto"><ul id="790e16b4-c464-4eec-a0c9-2ab485030a0a" class="bulleted-list"><li style="list-style-type:disc"><strong>Camuflagem Óptica:</strong> +2 furtividade quando equipado (800 moedas)</li></ul></div><div style="display:contents" dir="auto"><ul id="2df58a80-774b-80fb-95f2-f042ef58466c" class="bulleted-list"><li style="list-style-type:disc"><strong>Odores chamativos:</strong> +1 convencimento +1 persuasão quando equipado (800 moedas)</li></ul></div></div></details></div><div style="display:contents" dir="auto"><hr id="1b2e3bc3-d783-447b-9095-ec70ea103078"/></div><div style="display:contents" dir="auto"><details open=""><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0">Manutenção e Durabilidade</summary><div class="indented"><div style="display:contents" dir="auto"><h3 id="f355a0d1-6ad0-411b-9b86-8453f2eb8042" class="">Desgaste</h3></div><div style="display:contents" dir="auto"><p id="68aa0863-4192-4ee4-aa3d-df16a3d5b417" class="">Armaduras sofrem desgaste com o uso:</p></div><div style="display:contents" dir="auto"><ul id="7e3d47af-43c2-4a49-9e65-aac9b6ca3906" class="bulleted-list"><li style="list-style-type:disc"><strong>Dano crítico:</strong> Golpes críticos podem danificar permanentemente (-1 de defesa até reparo)</li></ul></div><div style="display:contents" dir="auto"><ul id="2df58a80-774b-8064-bae3-f77467768bd3" class="bulleted-list"><li style="list-style-type:disc">5 ataques em um combate geram -1 de durabilidade, se chegar a zero a armadura é perdida</li></ul></div><div style="display:contents" dir="auto"><h3 id="d73fe4b7-5424-4537-bed4-3ee4015589fb" class="">Reparos</h3></div><div style="display:contents" dir="auto"><p id="98cae984-c691-4181-a3c4-79dc8231c050" class=""><strong>Reparos de Campo:</strong></p></div><div style="display:contents" dir="auto"><ul id="67202386-ddee-4331-bf83-084d0802e078" class="bulleted-list"><li style="list-style-type:disc">Requer kit de ferramentas (perde um turno)</li></ul></div><div style="display:contents" dir="auto"><ul id="7c1a2a7a-7b1c-4e9f-88b7-d98548beac6f" class="bulleted-list"><li style="list-style-type:disc">Teste de Inteligência + d20, passa se for maior ou igual a 17</li></ul></div><div style="display:contents" dir="auto"><ul id="d4c126ce-5643-4be5-a0eb-24bc41f257d1" class="bulleted-list"><li style="list-style-type:disc">+1 em durabilidade </li></ul></div><div style="display:contents" dir="auto"><p id="c3904823-351f-4c26-a8b7-cd009860790d" class=""><strong>Reparos Completos:</strong></p></div><div style="display:contents" dir="auto"><ul id="0b451972-cfea-4de5-bf0d-84e45e5280a6" class="bulleted-list"><li style="list-style-type:disc">Requer oficina</li></ul></div><div style="display:contents" dir="auto"><ul id="014f3048-dde3-42c6-8494-37d81a8e66fa" class="bulleted-list"><li style="list-style-type:disc">10-50% do custo original</li></ul></div><div style="display:contents" dir="auto"><ul id="8c50a33d-900b-40b6-a8c8-5b4b4fa29087" class="bulleted-list"><li style="list-style-type:disc">Restaura armadura completamente</li></ul></div></div></details></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

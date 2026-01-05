@@ -1,0 +1,713 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Raças Jogáveis</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="1251b898-4487-4478-826f-e90801894d5d" class="page sans"><header><div class="page-header-icon undefined"><span class="icon">🧝</span></div><h1 class="page-title" dir="auto">Raças Jogáveis</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h1 id="8c2cb057-a3df-438e-9dad-543614765b8c" class="">Raças Jogáveis</h1></div><div style="display:contents" dir="auto"><hr id="22be696a-c7ca-4675-96e3-2aab8d3ec2c8"/></div><div style="display:contents" dir="auto"><h2 id="8a02de99-cfe3-4d7f-8e82-af2b625546c1" class="">🌳 Enthas</h2></div><div style="display:contents" dir="auto"><p id="f19bff36-f17e-4b7f-a2e7-8392d3ff683f" class="">São árvores vivas com, em média, 3 metros de altura e casca grossa. São naturalmente calmos, reflexivos, lentos e sábios.</p></div><div style="display:contents" dir="auto"><p id="28468295-300c-46b6-bd9a-4e4f0e121124" class="">Vivem muito, por isso constituem os guardiões da história do planeta em que vivem.</p></div><div style="display:contents" dir="auto"><p id="9ffc6e99-2e03-41e6-8962-1df38fef21eb" class=""><strong>Modificadores:</strong></p></div><div style="display:contents" dir="auto"><ul id="0cee371d-f3b2-4732-8358-476b8baf5d4c" class="bulleted-list"><li style="list-style-type:disc">-1 Diplomacia</li></ul></div><div style="display:contents" dir="auto"><ul id="228144ed-9728-40ee-84a0-757e66d239bc" class="bulleted-list"><li style="list-style-type:disc">-2 Agilidade</li></ul></div><div style="display:contents" dir="auto"><ul id="d02d0fde-36ec-4441-98c0-72649f11c6a2" class="bulleted-list"><li style="list-style-type:disc">+1 Força</li></ul></div><div style="display:contents" dir="auto"><ul id="d6c6d728-a618-43da-a285-22e2f5f2ec83" class="bulleted-list"><li style="list-style-type:disc">+2 Intelecto</li></ul></div><div style="display:contents" dir="auto"><p id="2de58a80-774b-8064-a3d5-f402de90baa9" class=""><strong>Relação:</strong></p></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-80e8-98c3-ee968086ae84" class="bulleted-list"><li style="list-style-type:disc">-10 com outras raças</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-805a-993b-f60c93149d86" class="bulleted-list"><li style="list-style-type:disc">+10 entre si</li></ul></div><div style="display:contents" dir="auto"><p id="2de58a80-774b-800a-9c2e-cf48239a9c13" class=""><strong>Vida Base = 12</strong></p></div><div style="display:contents" dir="auto"><p id="2de58a80-774b-808c-b097-d000c37f0bc2" class=""><strong>Iniciativa Base = 12</strong></p></div><div style="display:contents" dir="auto"><hr id="25df8c35-ec49-435a-b148-a18d8488e924"/></div><div style="display:contents" dir="auto"><h2 id="02f463eb-16e5-47e1-8309-c2699e0e0370" class="">🧝 Elfos</h2></div><div style="display:contents" dir="auto"><p id="5699bfa0-5e35-44f3-a442-11aacb3524a9" class="">Humanoides esguios, ágeis, são naturalmente mais belos que a média dos seres deste mundo, mas tal característica gera entre eles uma rivalidade distinta.</p></div><div style="display:contents" dir="auto"><p id="c8976b3d-b271-4499-b618-f9cecc00426e" class="">São naturalmente diplomáticos com outras raças, ardilosos quando necessário, mas só andam com outros de sua espécie quando há um motivo forte o bastante.</p></div><div style="display:contents" dir="auto"><p id="2eab23e8-3e71-46c3-8f87-890ed0e9cee7" class=""><strong>Modificadores:</strong></p></div><div style="display:contents" dir="auto"><ul id="fde77056-4633-41bf-8422-da859fb8e62c" class="bulleted-list"><li style="list-style-type:disc">-1 Mercantil</li></ul></div><div style="display:contents" dir="auto"><ul id="02134abe-c13d-44d9-82bd-a0d9e4311832" class="bulleted-list"><li style="list-style-type:disc">-2 Força</li></ul></div><div style="display:contents" dir="auto"><ul id="e66f258e-96e8-4995-ba63-033a0019b3e8" class="bulleted-list"><li style="list-style-type:disc">+1 Diplomacia</li></ul></div><div style="display:contents" dir="auto"><ul id="93cfb429-96f6-45b1-b02c-8f86d526a565" class="bulleted-list"><li style="list-style-type:disc">+2 Esquemas</li></ul></div><div style="display:contents" dir="auto"><p id="2de58a80-774b-80ae-b6f0-f9c96c51e45f" class=""><strong>Relação:</strong></p></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-8093-af88-c5d3871c13cf" class="bulleted-list"><li style="list-style-type:disc">+10 com outras raças</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-805e-8692-ddb5562b5d77" class="bulleted-list"><li style="list-style-type:disc">-10 entre si</li></ul></div><div style="display:contents" dir="auto"><p id="2de58a80-774b-80c2-90ac-e2ee5aa6c165" class=""><strong>Vida Base = 5</strong></p></div><div style="display:contents" dir="auto"><p id="2de58a80-774b-805b-b327-d48d3df3a48a" class=""><strong>Iniciativa Base = 16</strong></p></div><div style="display:contents" dir="auto"><hr id="7b924f17-fd1a-44f0-8607-3b3bf520ecff"/></div><div style="display:contents" dir="auto"><h2 id="cc69f9b0-fae8-44c2-ae12-7e584ca5be2d" class="">🗿 Orcos</h2></div><div style="display:contents" dir="auto"><p id="825c1927-27d2-4d4a-951b-616c082f7994" class="">Troncudos e baixinhos, mas fortes e comunais, o melhor amigo de um orco costuma ser outro orco.</p></div><div style="display:contents" dir="auto"><p id="6157d94f-01a1-4b4a-8479-f893be25c6eb" class="">Historicamente foram escravizados por ogres durante 300 anos, gerando uma mácula irreparável na relação entre essas duas raças.</p></div><div style="display:contents" dir="auto"><p id="ef037f3a-2da8-4260-af5e-d8bc8e5821a4" class=""><strong>Modificadores:</strong></p></div><div style="display:contents" dir="auto"><ul id="49ade6aa-80c6-44a7-93fd-e652867725d5" class="bulleted-list"><li style="list-style-type:disc">-1 Intelecto</li></ul></div><div style="display:contents" dir="auto"><ul id="d78a90be-3b4d-4dce-a95b-de2409c519c3" class="bulleted-list"><li style="list-style-type:disc">-2 Mercantil</li></ul></div><div style="display:contents" dir="auto"><ul id="32608a73-f163-4fcb-b1ef-a40168af0e66" class="bulleted-list"><li style="list-style-type:disc">+1 Diplomacia</li></ul></div><div style="display:contents" dir="auto"><ul id="0e49db18-d6b1-4635-85ba-e5e3b4ed3e1a" class="bulleted-list"><li style="list-style-type:disc">+2 Força</li></ul></div><div style="display:contents" dir="auto"><p id="2de58a80-774b-80b4-af77-d71c958f97e4" class=""><strong>Relação:</strong></p></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-807c-84b1-cc912968694d" class="bulleted-list"><li style="list-style-type:disc">-45 com ogres</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-80c3-81e9-c426328f8a5f" class="bulleted-list"><li style="list-style-type:disc">+15 entre si</li></ul></div><div style="display:contents" dir="auto"><p id="2de58a80-774b-8082-ad00-f0a89a26fc18" class=""><strong>Vida Base = 9</strong></p></div><div style="display:contents" dir="auto"><p id="2de58a80-774b-80db-8695-ffbf0250e8de" class=""><strong>Iniciativa Base = 15</strong></p></div><div style="display:contents" dir="auto"><hr id="26cdd510-4852-4ac6-bc9c-28eab2df82ae"/></div><div style="display:contents" dir="auto"><h2 id="6240b7bb-a62c-45cf-b5c1-6475258c8e3d" class="">👹 Ogres</h2></div><div style="display:contents" dir="auto"><p id="b2b66b88-9dc4-4604-b600-ac3a585202b3" class="">Malhados e altos, semelhantes aos orcos, mas sem a carga de terem sido escravizados, possuem uma inclinação ordeira e militar. Possuem as melhores academias de guerra de todo o planeta, gerando líderes militares destacados e muito habilidosos em batalhas.</p></div><div style="display:contents" dir="auto"><p id="492018b7-9825-4046-a873-30ed051c55b2" class="">Não gostam muito de nenhuma outra gente, mas tem especial nojo aos orcos, coincidentemente, seus parentes evolutivos mais próximos.</p></div><div style="display:contents" dir="auto"><p id="ecf2ee5b-5a9d-452a-ae6e-882af11c7938" class=""><strong>Modificadores:</strong></p></div><div style="display:contents" dir="auto"><ul id="558cf603-865a-4b0f-ba6b-361fe4ed86f0" class="bulleted-list"><li style="list-style-type:disc">-1 Intelecto</li></ul></div><div style="display:contents" dir="auto"><ul id="05b90e49-26e2-4ba2-aef2-c6086cdb3f3b" class="bulleted-list"><li style="list-style-type:disc">-2 Diplomacia</li></ul></div><div style="display:contents" dir="auto"><ul id="d9bef92f-29d8-4e37-afdd-1f5cb474c4d6" class="bulleted-list"><li style="list-style-type:disc">+1 Mercantil</li></ul></div><div style="display:contents" dir="auto"><ul id="5139f0a4-2bd8-4688-8970-525a2e08012c" class="bulleted-list"><li style="list-style-type:disc">+2 Força</li></ul></div><div style="display:contents" dir="auto"><p id="2de58a80-774b-80f4-b189-cfbcf696f72e" class=""><strong>Relação:</strong></p></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-80ad-83d9-fba0301c0493" class="bulleted-list"><li style="list-style-type:disc">-45 com orcos</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-80cf-9ed1-d29154e98a25" class="bulleted-list"><li style="list-style-type:disc">+5 entre si</li></ul></div><div style="display:contents" dir="auto"><p id="2de58a80-774b-8037-8ae3-cd5f4d294d91" class=""><strong>Vida Base = 9</strong></p></div><div style="display:contents" dir="auto"><p id="2de58a80-774b-802e-a68a-d91be006cbbf" class=""><strong>Iniciativa Base = 15</strong></p></div><div style="display:contents" dir="auto"><hr id="947146d2-d86a-457c-a158-6674ec739fb9"/></div><div style="display:contents" dir="auto"><h2 id="a80c62f1-a1a9-4c5f-9619-056b6e2276d1" class="">⛵ Anões</h2></div><div style="display:contents" dir="auto"><p id="cc946478-0ecb-4a73-a38b-1dc086190458" class="">São os piratas do mundo, vivem nas casas boiantes de madeira e pregos, estacionando temporariamente em arquipélagos próximos às Ilhas dos gigantes.</p></div><div style="display:contents" dir="auto"><p id="970c2d13-4237-42b5-a657-aeabf8af53e6" class="">Por este histórico Mercantil, são os únicos a poderem negociar pacificamente com os gigantes, são naturalmente barganhadores e possuem uma fascinação pelo ouro brilhante.</p></div><div style="display:contents" dir="auto"><p id="d6f734e2-46b0-4f1b-8e76-bf4657f7b674" class=""><strong>Modificadores:</strong></p></div><div style="display:contents" dir="auto"><ul id="65e250bc-3d8b-4330-9285-90985b6082f3" class="bulleted-list"><li style="list-style-type:disc">-1 Força</li></ul></div><div style="display:contents" dir="auto"><ul id="63229470-e01d-4193-95f3-51b87f9b1a91" class="bulleted-list"><li style="list-style-type:disc">-2 Esquemas</li></ul></div><div style="display:contents" dir="auto"><ul id="fea35b7b-50f8-4da0-8691-974165c477f9" class="bulleted-list"><li style="list-style-type:disc">+1 Diplomacia</li></ul></div><div style="display:contents" dir="auto"><ul id="37698721-ec09-4b36-a1a5-dc7a32f483cd" class="bulleted-list"><li style="list-style-type:disc">+2 Mercantil</li></ul></div><div style="display:contents" dir="auto"><p id="2de58a80-774b-801f-90ec-f3450016bc05" class=""><strong>Relação:</strong></p></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-8074-9188-deb14c385b4c" class="bulleted-list"><li style="list-style-type:disc">-10 com outras raças</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-80fc-a527-c8c87b3f212d" class="bulleted-list"><li style="list-style-type:disc">+150 com gigantes</li></ul></div><div style="display:contents" dir="auto"><p id="2de58a80-774b-800e-a31a-dbabab8023e1" class=""><strong>Vida Base = 6</strong></p></div><div style="display:contents" dir="auto"><p id="2de58a80-774b-80dd-8a1a-d7d6e5303230" class=""><strong>Iniciativa Base = 14</strong></p></div><div style="display:contents" dir="auto"><hr id="78baaa03-3ed7-47b4-8ab5-50c91ca3053a"/></div><div style="display:contents" dir="auto"><h2 id="3b08045d-0938-4a76-9b28-bd0135b8ea00" class="">🏛️ Humanos</h2></div><div style="display:contents" dir="auto"><p id="276b0506-4487-42a8-ab50-326112a2d834" class="">Afeitos a formas sociais individualistas e democráticas, acreditam que qualquer raça pode ser boa ou má, dependendo do caráter do indivíduo.</p></div><div style="display:contents" dir="auto"><p id="10e0f462-5f88-479e-8b69-7199377be8d1" class="">A federação humana dura por séculos com seu interior pacífico e agrário, mas suas fronteiras sustentam incansavelmente o poderio do governo federal contra as eventuais tentativas de invasão.</p></div><div style="display:contents" dir="auto"><p id="f98425da-a095-4494-9879-7946f58315be" class=""><strong>Modificadores:</strong></p></div><div style="display:contents" dir="auto"><ul id="0c5a05aa-f9d5-4427-bc48-1962032505a0" class="bulleted-list"><li style="list-style-type:disc">-1 Força</li></ul></div><div style="display:contents" dir="auto"><ul id="614a8cac-6982-46ae-b91a-9a30749f72ff" class="bulleted-list"><li style="list-style-type:disc">-1 Mercantil</li></ul></div><div style="display:contents" dir="auto"><ul id="8c16f8d7-0eb7-47e1-baf2-f1063ecd47d2" class="bulleted-list"><li style="list-style-type:disc">-1 Esquemas</li></ul></div><div style="display:contents" dir="auto"><ul id="e5c16ddb-9a12-4bcf-a79a-bab9a3ecb91a" class="bulleted-list"><li style="list-style-type:disc">+1 Agilidade</li></ul></div><div style="display:contents" dir="auto"><ul id="fc635b9b-ced2-4e6f-bf06-97d0ea56dc2f" class="bulleted-list"><li style="list-style-type:disc">+1 Diplomacia</li></ul></div><div style="display:contents" dir="auto"><ul id="d7d6230c-85e8-42b3-b263-9cd5d683eb32" class="bulleted-list"><li style="list-style-type:disc">+1 Intelecto</li></ul></div><div style="display:contents" dir="auto"><p id="2de58a80-774b-8013-a3a6-c6dba6368111" class=""><strong>Relação:</strong></p></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-8007-9b70-c5e67765591a" class="bulleted-list"><li style="list-style-type:disc">-5 com outras raças</li></ul></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-805f-bcc6-d6f9f106dd4f" class="bulleted-list"><li style="list-style-type:disc">+5 entre si</li></ul></div><div style="display:contents" dir="auto"><p id="2de58a80-774b-80ba-a6d4-ceb7e0ca189f" class=""><strong>Vida Base = 7</strong></p></div><div style="display:contents" dir="auto"><p id="2de58a80-774b-8043-90e4-c8f7db5aa241" class=""><strong>Iniciativa Base = 17</strong></p></div><div style="display:contents" dir="auto"><hr id="33e9d609-528e-440b-9b70-283f757b6e98"/></div><div style="display:contents" dir="auto"><h2 id="4391ff39-a4ee-497e-a8aa-84b14db090c6" class="">🐴 Centauros</h2></div><div style="display:contents" dir="auto"><p id="28d05f41-9b5b-4748-b769-25d5a281c0b0" class="">Grupos nômades das estepes, Centauros são espíritos livres em busca de aventuras. São velozes como um cavalo, mas possuem ânsia de saberes. Apesar da curta vida, os jovens destacados dos bandos ingressam na jornada mais importante para seu povo: o internato com os Enthas. Uma etapa crucial, tanto para os meio-equinos, como para os grandes árvores.</p></div><div style="display:contents" dir="auto"><p id="93bfe269-300d-47e5-96e6-60606e765dde" class="">Os centauros são os mensageiros que aprendem os conhecimentos enthas e os espalham para todo o mundo, sendo os gurus mais comuns das cortes deste mundo.</p></div><div style="display:contents" dir="auto"><p id="476e29a2-16f0-48d1-b2ec-70467940ef22" class=""><strong>Modificadores:</strong></p></div><div style="display:contents" dir="auto"><ul id="dfd273cc-257b-4575-8325-d747ea732fe9" class="bulleted-list"><li style="list-style-type:disc">-1 Esquemas</li></ul></div><div style="display:contents" dir="auto"><ul id="3c110d1d-2a9b-4771-90db-5be05cc0bf98" class="bulleted-list"><li style="list-style-type:disc">-2 Mercantil</li></ul></div><div style="display:contents" dir="auto"><ul id="83fb88a7-be6e-418e-b3d7-a70050994877" class="bulleted-list"><li style="list-style-type:disc">+1 Intelecto</li></ul></div><div style="display:contents" dir="auto"><ul id="fabd1ec8-c7b6-4aed-a11e-c2fc6ce6aa34" class="bulleted-list"><li style="list-style-type:disc">+2 Agilidade</li></ul></div><div style="display:contents" dir="auto"><p id="2de58a80-774b-80da-ba93-fb95fc5770a0" class=""><strong>Relação:</strong></p></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-80bc-b73a-f5519ea931ac" class="bulleted-list"><li style="list-style-type:disc">+30 com enthas</li></ul></div><div style="display:contents" dir="auto"><p id="2de58a80-774b-8029-9499-de3654f452f1" class=""><strong>Vida Base = 7</strong></p></div><div style="display:contents" dir="auto"><p id="2de58a80-774b-8049-9364-da82d8d62c1d" class=""><strong>Iniciativa Base = 20</strong></p></div><div style="display:contents" dir="auto"><hr id="b22a1637-98d7-4f31-b9e1-536f7a42259e"/></div><div style="display:contents" dir="auto"><h2 id="56add5f4-0dde-4558-bc72-7d5b483a95e6" class="">👹 Gigantes</h2></div><div style="display:contents" dir="auto"><p id="7f1d9450-1f91-4be2-ac9b-a8fc1eaf8d92" class=""><em>(Raça NPC - Não jogável)</em></p></div><div style="display:contents" dir="auto"><p id="c0c85e99-a831-4a5d-94c9-bafefad45f68" class=""><strong>Modificadores:</strong></p></div><div style="display:contents" dir="auto"><ul id="850a5867-736b-488b-ad66-ac5419e043e4" class="bulleted-list"><li style="list-style-type:disc">-2 Intelecto</li></ul></div><div style="display:contents" dir="auto"><ul id="3f906fb5-b7d7-494a-a9d7-f16521e4cca2" class="bulleted-list"><li style="list-style-type:disc">-3 Diplomacia</li></ul></div><div style="display:contents" dir="auto"><ul id="f28a79f4-e7f4-4162-9008-aa24e2485904" class="bulleted-list"><li style="list-style-type:disc">+1 Esquemas</li></ul></div><div style="display:contents" dir="auto"><ul id="1af2f107-1aee-49f6-81a1-913034755792" class="bulleted-list"><li style="list-style-type:disc">+4 Força</li></ul></div><div style="display:contents" dir="auto"><p id="2de58a80-774b-8001-baf0-ccf139376b08" class=""><strong>Relação:</strong></p></div><div style="display:contents" dir="auto"><ul id="2de58a80-774b-805d-a428-c581a02c5f38" class="bulleted-list"><li style="list-style-type:disc">-200 com todas as raças</li></ul></div><div style="display:contents" dir="auto"><p id="2de58a80-774b-80b3-b653-d6fc7a1df724" class=""><strong>Vida Base = 20</strong></p></div><div style="display:contents" dir="auto"><p id="2de58a80-774b-8072-8a7d-d2185e8445f9" class=""><strong>Iniciativa Base = 13</strong></p></div><div style="display:contents" dir="auto"><hr id="c3c80a59-cac2-4207-9a63-a2b31fa4dc98"/></div><div style="display:contents" dir="auto"><blockquote id="2de28fed-2f45-4d66-914c-944420c61452" class=""><strong>Nota:</strong> Os modificadores redistribuem pontos coerentemente com a raça. Estes pontos podem ser distribuídos dentro da ilha de habilidade em habilidades específicas.</blockquote></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
